@@ -507,3 +507,12 @@ main { position: relative; z-index: 1; }
   font-size: 12.5px; color: var(--ink-soft); line-height: 1.6;
 }
 .card-src b { color: var(--rose-deep); font-weight: 500; }
+
+/* ---------- 移动端输入框 ---------- */
+@media (max-width: 560px) {
+  /* iOS Safari：输入框字号小于 16px 会触发整页自动放大 */
+  .metric input,
+  .note-input,
+  .auth-field input,
+  .comment-form input { font-size: 16px; }
+}
