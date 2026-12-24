@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新芽指南 · 育儿方法</title>
+  <meta name="description" content="按 1–3 岁、3–6 岁、6–12 岁分阶段整理育儿方法：亲子沟通、边界与规则、游戏陪伴、乐观与韧性，内容依据四本经典育儿书。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">◍</span>
+      <span class="brand-text">新芽指南</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">指南</a>
+      <a href="diary.html">每日记录</a>
+      <a href="parenting.html" class="is-current">育儿</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Parenting · Stage by Stage</p>
+      <h1 class="hero-title">育儿<br /><span class="grad">怎么说，怎么陪</span></h1>
+      <p class="hero-sub">把四本经典育儿书里的方法，按 1–3 岁、3–6 岁、6–12 岁整理成可以直接照着说的话和做的事。</p>
+      <div class="hero-chips">
+        <span class="chip">💬 亲子沟通</span>
+        <span class="chip">🧭 边界与规则</span>
+        <span class="chip">🎲 游戏陪伴</span>
+        <span class="chip">🌱 乐观与韧性</span>
+      </div>
+      <div class="scroll-hint">向下滚动选择年龄段 ↓</div>
+    </section>
+
+    <section id="stages" class="stages">
+      <div class="section-head">
+        <p class="eyebrow">三个年龄段</p>
+        <h2>选一个阶段开始查看</h2>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="育儿年龄段">
+        <button class="tab is-active" role="tab" aria-selected="true" data-stage="p1">
+          <span class="tab-week">1–3 岁</span>
+          <span class="tab-name">学步期</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-stage="p2">
+          <span class="tab-week">3–6 岁</span>
+          <span class="tab-name">学龄前</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-stage="p3">
+          <span class="tab-week">6–12 岁</span>
+          <span class="tab-name">学龄期</span>
+        </button>
+      </div>
+
+      <!-- 1–3 岁 -->
+      <article class="stage-panel is-active" id="p1" role="tabpanel">
+        <div class="stage-intro">
+          <h3>学步期 · 1–3 岁</h3>
+          <p>孩子开始有自我意识，常常把“不”挂在嘴边。这个阶段很难靠讲道理解决问题，更有效的是先接住他的情绪，再守住底线，必要时用游戏把对抗变成合作。</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><span class="card-icon">💬</span><h4>亲子沟通</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样说</p>
+                <ul>
+                  <li>先蹲下来，把孩子的感受说出来：“你还想玩，被抱走了很生气。”</li>
+                  <li>用描述代替责备。说“水在地上，会滑倒”，而不是“你怎么又洒了”。</li>
+                  <li>给他两个都能接受的选择：“现在穿鞋，还是抱着小熊再穿？”</li>
+                  <li>一次只说一件事，说完做给他看。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样说</p>
+                <ul>
+                  <li>不要说“这有什么好哭的”。否定感受会让孩子觉得自己的情绪是错的。</li>
+                  <li>不要贴标签，比如“你怎么这么调皮”。</li>
+                  <li>不要一口气交代三件事，这个年龄记不住。</li>
+                  <li>不要在安慰后面加“但是”，那会把前面的理解全部抹掉。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《如何说孩子才会听，怎么听孩子才肯说》</b>。原书面向 4–12 岁，用在幼儿身上需要简化。</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🧭</span><h4>边界与规则</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>和善而坚定。语气可以温和，说好的规则不松口：“我知道你还想玩，时间到了，我们一起收。”</li>
+                  <li>固定睡前和吃饭的流程，并且提前预告：“再滑两次就回家。”</li>
+                  <li>在安全的前提下，让他体验自然后果，比如不穿外套出门会觉得冷。</li>
+                  <li>让他做力所能及的事，比如吃完饭把勺子放回碗里。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样做</p>
+                <ul>
+                  <li>不要打骂、羞辱，也不要用“再哭就不要你了”来威胁。</li>
+                  <li>不要因为孩子哭闹，就推翻已经说好的规则。</li>
+                  <li>不要替孩子做完所有他自己能做的事。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《正面管教》</b></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🎲</span><h4>游戏陪伴</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>把日常任务变成游戏：“看谁先把袜子投进洗衣篮。”</li>
+                  <li>跟着他的玩法走，让他决定玩什么、怎么玩。</li>
+                  <li>适度打闹，比如枕头大战和追逐，但要随时留意他的情绪信号。</li>
+                  <li>每天留一段不被打断的专属游戏时间。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样做</p>
+                <ul>
+                  <li>不要挠痒痒挠到孩子求饶，那种失控感并不好玩。</li>
+                  <li>不要把游戏变成识字或算术的考试。</li>
+                  <li>不要一边陪玩一边刷手机。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《游戏力》</b></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🌱</span><h4>乐观与韧性</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>多让他自己尝试，失败了也先别急着接手。</li>
+                  <li>夸具体的过程：“你自己把积木搭到第五层，倒了又重来。”</li>
+                  <li>用暂时的、具体的解释：“这次没搭好，换个方法再试试。”</li>
+                  <li>保持稳定的回应和作息，先让他有安全感。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样说</p>
+                <ul>
+                  <li>不要说“你就是不行”“你总是这样”。这类说法会把问题说成永久的，也像是在否定他这个人。</li>
+                  <li>不要替他扫清所有障碍。</li>
+                  <li>不要只夸“你真聪明”。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《教出乐观的孩子》</b></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3–6 岁 -->
+      <article class="stage-panel" id="p2" role="tabpanel">
+        <div class="stage-intro">
+          <h3>学龄前 · 3–6 岁</h3>
+          <p>这个年龄语言和想象力发展很快，也开始试探规则的边界。把规则讲清楚、让孩子参与制定，再用假装游戏帮他消化情绪，比反复说教有效得多。</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><span class="card-icon">💬</span><h4>亲子沟通</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样说</p>
+                <ul>
+                  <li>孩子说话时认真听，用“嗯”“哦”回应，别急着给建议。</li>
+                  <li>把感受说出来，必要时用想象满足他：“你真希望现在就能吃到冰淇淋，要是有满满一桶就好了。”</li>
+                  <li>描述你看到的问题，而不是指责人：“颜料弄到桌子上了。”</li>
+                  <li>用便条和图画提要求，这个年龄的孩子很吃这一套。</li>
+                  <li>赞赏时描述细节：“你把书都放回架子上，排得很整齐。”</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样说</p>
+                <ul>
+                  <li>不要说“我知道你难过，但是……”，一个“但是”会把前面的话全部抵消。</li>
+                  <li>不要拿别人比较：“你看人家。”</li>
+                  <li>不要连珠炮式地追问：“老师说什么了？谁欺负你了？”</li>
+                  <li>不要当众批评他。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《如何说孩子才会听，怎么听孩子才肯说》</b></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🧭</span><h4>边界与规则</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>让孩子参与定规则：“玩具收在哪里，你最不容易忘？”</li>
+                  <li>用逻辑后果，并且做到相关、尊重、合理、事先说清楚。</li>
+                  <li>和孩子一起布置一个冷静角，情绪上来时去那里缓一缓。</li>
+                  <li>三岁以后可以开简短的家庭会议：先说感谢，再谈问题，一起想办法。</li>
+                  <li>犯错之后做修复：承认自己做了什么，和对方和好，再一起想怎么解决。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样做</p>
+                <ul>
+                  <li>不要用惩罚性的暂停，比如“去墙角站十分钟”。</li>
+                  <li>不要没收他心爱的东西作为报复。</li>
+                  <li>不要让规则跟着大人的心情变。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《正面管教》</b></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🎲</span><h4>游戏陪伴</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>玩角色扮演，让他演医生、老师或者超人，在游戏里获得掌控感。</li>
+                  <li>打闹时让他“赢”，帮他建立身体上的自信。</li>
+                  <li>用夸张的假装反应配合他的想象。</li>
+                  <li>情绪崩溃之后，先用身体接触和游戏重新连接，再讲道理。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样做</p>
+                <ul>
+                  <li>不要嘲笑他害怕的东西。</li>
+                  <li>不要逗到孩子哭，还说“只是开玩笑”。</li>
+                  <li>不要把陪伴当成奖惩：“不听话就不带你玩。”</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《游戏力》</b></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🌱</span><h4>乐观与韧性</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>帮他把事情理清楚：发生了什么，心里怎么想，所以有什么感受。</li>
+                  <li>教他找证据：“真的每次都这样吗？还有没有别的可能？”</li>
+                  <li>教他往最坏处想一步再回来：“最糟会怎样？真到那时你还能做什么？”</li>
+                  <li>和同伴的小冲突，先让他自己试着解决。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样做</p>
+                <ul>
+                  <li>不要一出问题就替他出头。</li>
+                  <li>不要用“别想那么多”打发他的想法。</li>
+                  <li>不要用“你总是……”来解释失败。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《教出乐观的孩子》</b></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6–12 岁 -->
+      <article class="stage-panel" id="p3" role="tabpanel">
+        <div class="stage-intro">
+          <h3>学龄期 · 6–12 岁</h3>
+          <p>孩子进入学校和同伴世界，自尊和能力感迅速成形。父母的重点从“管住他”转向“和他合作”：让他自己解决问题，同时守住亲子之间的连接。</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="card-head"><span class="card-icon">💬</span><h4>亲子沟通</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样说</p>
+                <ul>
+                  <li>他说话时放下手机，看着他。</li>
+                  <li>用“我信息”表达：“书包放在门口，我怕有人绊倒。”</li>
+                  <li>给选择而不是下命令：“先写数学还是先写语文？”</li>
+                  <li>鼓励他自己找答案，查资料、问老师，而不是直接告诉他结论。</li>
+                  <li>赞赏具体行为，再归纳成一个词：“你今天主动帮妹妹，这叫体贴。”</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样说</p>
+                <ul>
+                  <li>不要长篇说教，也不要翻旧账。</li>
+                  <li>不要在别人面前批评他。</li>
+                  <li>不要偷看日记或者翻手机，这会破坏信任。</li>
+                  <li>不要用“但是”抵消前面的肯定。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《如何说孩子才会听，怎么听孩子才肯说》</b></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🧭</span><h4>边界与规则</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>一起定家规和屏幕时间，写下来贴在看得见的地方。</li>
+                  <li>让他承担自然后果，比如忘带作业就自己和老师说明。</li>
+                  <li>定期开家庭会议，大人也要认领自己的问题。</li>
+                  <li>分派固定的家务，让他对家庭有贡献感。</li>
+                  <li>冲突时先处理情绪，再纠正行为。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样做</p>
+                <ul>
+                  <li>不要打骂、羞辱。</li>
+                  <li>不要用撤回爱来威胁：“考不好就别叫我妈。”</li>
+                  <li>不要只约束孩子，大人却不守规则。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《正面管教》</b></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🎲</span><h4>游戏陪伴</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>保留打闹和共同爱好，球类、桌游、电子游戏都可以。</li>
+                  <li>让他教你他擅长的事，让他当老师。</li>
+                  <li>用幽默化解对抗，别把每件事都上升成原则问题。</li>
+                  <li>睡前留十分钟闲聊，不谈成绩。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样做</p>
+                <ul>
+                  <li>不要把游戏时间全部换成补习。</li>
+                  <li>不要说“你都多大了还玩这个”。</li>
+                  <li>不要只在出问题时才出现。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《游戏力》</b></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-icon">🌱</span><h4>乐观与韧性</h4></div>
+            <div class="do-dont">
+              <div class="list do">
+                <p class="list-title">✓ 可以这样做</p>
+                <ul>
+                  <li>教他识别脑子里的自动想法，再一条条反驳：有证据吗，还有别的解释吗，最坏的情况真的那么糟吗。</li>
+                  <li>表扬努力和策略，而不只是结果。</li>
+                  <li>允许失败，把错误当成学习的机会。</li>
+                  <li>让他自己定小目标、做计划，积累“我能做到”的经验。</li>
+                </ul>
+              </div>
+              <div class="list dont">
+                <p class="list-title">✕ 尽量别这样做</p>
+                <ul>
+                  <li>不要替他解决所有麻烦。</li>
+                  <li>不要用一次成绩定义他。</li>
+                  <li>不要在他面前用悲观的解释，比如“反正努力也没用”。</li>
+                </ul>
+              </div>
+            </div>
+            <p class="card-src">依据：<b>《教出乐观的孩子》</b></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="books" class="tips">
+      <div class="section-head">
+        <p class="eyebrow">依据书目</p>
+        <h2>四本书，四条主线</h2>
+      </div>
+      <div class="tip-grid">
+        <div class="tip">
+          <span class="tip-num">01</span>
+          <h4>如何说孩子才会听，怎么听孩子才肯说</h4>
+          <p>阿黛尔·法伯、伊莱恩·玛兹丽施。先接住孩子的感受，再谈合作；用描述、选择和赞赏，代替命令与指责。</p>
+        </div>
+        <div class="tip">
+          <span class="tip-num">02</span>
+          <h4>正面管教</h4>
+          <p>简·尼尔森。和善与坚定可以同时做到；遇到问题关注怎么解决，而不是怎么惩罚；让孩子参与定规则，把错误当成学习的机会。</p>
+        </div>
+        <div class="tip">
+          <span class="tip-num">03</span>
+          <h4>游戏力</h4>
+          <p>劳伦斯·科恩。游戏是孩子的语言；通过打闹、角色扮演和笑声重新建立连接，化解对抗和恐惧。</p>
+        </div>
+        <div class="tip">
+          <span class="tip-num">04</span>
+          <h4>教出乐观的孩子</h4>
+          <p>马丁·塞利格曼。乐观是一种可以学会的解释方式；温暖的回应、明确的规则，加上“我能做到”的体验，是韧性的地基。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <h3>使用说明</h3>
+      <p>本页依据四本书的核心方法整理，并按年龄段做了取舍，不是原文摘录。孩子的气质差异很大，同一句话对不同孩子的效果可能完全相反，请按自家情况调整。如果情绪或行为问题持续存在，建议咨询儿科或儿童心理专业人士，本页不能替代诊断和治疗。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>新芽指南 · 依据四本经典育儿书整理</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="config.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

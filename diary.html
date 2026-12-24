@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新芽指南 · 每日记录</title>
+  <meta name="description" content="记录每日身体状况、不适症状、身体指标与心情，支持日历回顾与产检导出，伴侣可实时查看、评论与送花。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">◍</span>
+      <span class="brand-text">新芽指南</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">指南</a>
+      <a href="diary.html" class="is-current">每日记录</a>
+      <a href="parenting.html">育儿</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="diary-hero">
+      <p class="eyebrow">Daily Check-in</p>
+      <h1 class="diary-title">今日<span class="grad">身体记录</span></h1>
+      <p class="hero-sub">记录身体状况、不适症状与心情，异常时及时提醒。记录同步到云端，绑定的伴侣可以实时看到、评论并送你小花花。</p>
+    </section>
+
+    <!-- 账号栏 -->
+    <div class="account-bar" id="accountBar" hidden>
+      <span class="account-mail" id="accountMail">—</span>
+      <span class="role-badge" id="roleBadge"></span>
+      <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">退出登录</button>
+    </div>
+
+    <!-- 登录 / 注册 -->
+    <section class="auth-wrap" id="authWrap" hidden>
+      <div class="auth-card card-flat">
+        <h2 class="auth-title" id="authTitle">登录后开始记录</h2>
+        <p class="hint" id="authHint">记录保存在你的账号云端，只有你邀请的伴侣能看到。</p>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab is-active" data-mode="login">登录</button>
+          <button type="button" class="auth-tab" data-mode="signup">注册</button>
+        </div>
+        <label class="auth-field">
+          <span>邮箱</span>
+          <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label class="auth-field">
+          <span>密码</span>
+          <input type="password" id="authPwd" autocomplete="current-password" placeholder="至少 6 位" />
+        </label>
+        <label class="auth-field">
+          <span>邀请码 <i>（伴侣填写，本人留空）</i></span>
+          <input type="text" id="authInvite" placeholder="如 A1B2C3，留空则创建自己的记录" />
+        </label>
+        <div class="save-row">
+          <button type="button" class="btn btn-main" id="authBtn">登录</button>
+        </div>
+        <p class="auth-msg" id="authMsg"></p>
+      </div>
+    </section>
+
+    <section class="diary-wrap" id="diaryWrap" hidden>
+      <!-- 日期切换 -->
+      <div class="date-bar card-flat">
+        <button type="button" class="date-nav" id="prevDay" aria-label="前一天">‹</button>
+        <div class="date-show">
+          <b id="dateText">—</b>
+          <span id="dateWeek"></span>
+        </div>
+        <button type="button" class="date-nav" id="nextDay" aria-label="后一天">›</button>
+        <button type="button" class="btn btn-ghost" id="goToday">回到今天</button>
+      </div>
+
+      <!-- 记录表单 -->
+      <div class="record-card card-flat">
+        <div class="viewer-note" id="viewerNote" hidden>
+          <p>💗 你正在查看伴侣的记录，可以评论和送小花花，但不能修改内容。</p>
+        </div>
+        <h3 class="block-title">身体感受</h3>
+        <div class="tag-group" id="symptomGroup">
+          <button type="button" class="tag" data-symptom="恶心孕吐">恶心孕吐</button>
+          <button type="button" class="tag" data-symptom="头痛头晕">头痛头晕</button>
+          <button type="button" class="tag" data-symptom="水肿">水肿</button>
+          <button type="button" class="tag" data-symptom="腰酸背痛">腰酸背痛</button>
+          <button type="button" class="tag" data-symptom="失眠">失眠</button>
+          <button type="button" class="tag" data-symptom="便秘">便秘</button>
+          <button type="button" class="tag" data-symptom="胃灼热">胃灼热</button>
+          <button type="button" class="tag" data-symptom="疲劳乏力">疲劳乏力</button>
+          <button type="button" class="tag" data-symptom="情绪低落">情绪低落</button>
+          <button type="button" class="tag tag-red" data-symptom="阴道出血">阴道出血</button>
+          <button type="button" class="tag tag-red" data-symptom="腹痛">腹痛</button>
+          <button type="button" class="tag tag-red" data-symptom="规律宫缩">规律宫缩</button>
+          <button type="button" class="tag tag-red" data-symptom="破水（流水）">破水（流水）</button>
+          <button type="button" class="tag tag-red" data-symptom="胎动明显减少">胎动明显减少</button>
+        </div>
+        <p class="hint">没有不适可以不选。红色为需要警惕的症状。</p>
+
+        <div class="level-row">
+          <span class="block-label">不适程度</span>
+          <div class="tag-group" id="levelGroup">
+            <button type="button" class="tag" data-level="轻微">轻微</button>
+            <button type="button" class="tag" data-level="明显">明显</button>
+            <button type="button" class="tag" data-level="严重">严重</button>
+          </div>
+        </div>
+
+        <div class="flag-banner" id="flagBanner" hidden>
+          <p>⚠ 你勾选了需要立即关注的情况。请<b>立即联系产科医生或前往医院</b>，不要等待观察。</p>
+        </div>
+
+        <h3 class="block-title">身体指标 <span class="block-optional">（选填）</span></h3>
+        <div class="metric-row">
+          <label class="metric">
+            <span>体重（kg）</span>
+            <input type="number" id="weightInput" step="0.1" min="0" max="300" inputmode="decimal" placeholder="如 62.5" />
+          </label>
+          <label class="metric">
+            <span>胎动（次/小时）</span>
+            <input type="number" id="fetalInput" min="0" max="200" inputmode="numeric" placeholder="孕 28 周后建议每日固定时间数" />
+          </label>
+        </div>
+
+        <h3 class="block-title">今日心情</h3>
+        <div class="tag-group" id="moodGroup">
+          <button type="button" class="tag mood" data-mood="😄">😄 开心</button>
+          <button type="button" class="tag mood" data-mood="🙂">🙂 平静</button>
+          <button type="button" class="tag mood" data-mood="😐">😐 一般</button>
+          <button type="button" class="tag mood" data-mood="😟">😟 烦躁低落</button>
+          <button type="button" class="tag mood" data-mood="😴">😴 疲惫</button>
+        </div>
+
+        <h3 class="block-title">备注 <span class="block-optional">（选填）</span></h3>
+        <textarea id="noteInput" class="note-input" rows="3" maxlength="500" placeholder="一两句话记下今天的状态，或想对医生说的问题…"></textarea>
+
+        <div class="save-row" id="saveRow">
+          <button type="button" class="btn btn-main" id="saveBtn">保存这一天</button>
+          <span class="save-state" id="saveState"></span>
+        </div>
+      </div>
+
+      <!-- 互动：评论与小花花 -->
+      <div class="social-card card-flat" id="socialCard" hidden>
+        <div class="social-head">
+          <h3 class="block-title">互动 <span class="block-optional" id="socialFor"></span></h3>
+          <button type="button" class="flower-btn" id="flowerBtn" aria-label="送小花花">
+            <span class="flower-ico">🌸</span>
+            <span id="flowerCount">0</span>
+          </button>
+        </div>
+        <div class="comment-list" id="commentList"></div>
+        <div class="comment-form" id="commentForm">
+          <input type="text" id="commentInput" maxlength="500" placeholder="说点什么…" />
+          <button type="button" class="btn btn-ghost" id="commentBtn">发送</button>
+        </div>
+      </div>
+
+      <!-- 邀请伴侣 -->
+      <div class="invite-card card-flat" id="inviteCard" hidden>
+        <h3 class="block-title">邀请伴侣查看</h3>
+        <p class="hint">把邀请码或邀请链接发给伴侣，对方注册登录后即可实时看到你的全部记录，并能评论、送小花花（只能看，不能改）。</p>
+        <div class="invite-row">
+          <b class="invite-code" id="inviteCode">—</b>
+          <button type="button" class="btn btn-ghost" id="copyCode">复制邀请码</button>
+          <button type="button" class="btn btn-ghost" id="copyLink">复制邀请链接</button>
+        </div>
+      </div>
+
+      <!-- 日历回顾 -->
+      <div class="cal-card card-flat">
+        <div class="cal-head">
+          <button type="button" class="date-nav" id="prevMonth" aria-label="上个月">‹</button>
+          <h3 id="calTitle">—</h3>
+          <button type="button" class="date-nav" id="nextMonth" aria-label="下个月">›</button>
+        </div>
+        <div class="cal-week">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="cal-legend">
+          <span><i class="dot dot-record"></i>有记录</span>
+          <span><i class="dot dot-flag"></i>有红旗症状</span>
+          <span><i class="dot dot-today"></i>今天</span>
+        </p>
+        <p class="cal-stats" id="calStats"></p>
+      </div>
+
+      <!-- 数据管理 -->
+      <div class="data-card card-flat">
+        <h3 class="block-title">数据管理</h3>
+        <p class="hint">记录保存在你的账号云端，换设备登录同一账号即可看到。产检时可用导出的文本给医生看。</p>
+        <div class="data-row">
+          <button type="button" class="btn btn-ghost" id="exportBtn">导出记录（txt）</button>
+          <button type="button" class="btn btn-danger" id="clearBtn">清空全部记录</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>新芽指南 · 记录与陪伴</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="diary.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
