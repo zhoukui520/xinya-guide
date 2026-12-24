@@ -55,6 +55,16 @@ create table if not exists public.reactions (
   primary key (entry_id, user_id, type)
 );
 
+-- ---------- 5.1 AI 问答记录 ----------
+create table if not exists public.chat_logs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  page text,
+  question text not null,
+  answer text,
+  created_at timestamptz not null default now()
+);
+
 -- ---------- 6. 工具函数 ----------
 -- 判断当前用户是否为某家庭成员（security definer 绕过 RLS，避免递归）
 create or replace function public.is_family_member(fid uuid)
@@ -158,6 +168,7 @@ alter table public.family_members enable row level security;
 alter table public.entries enable row level security;
 alter table public.comments enable row level security;
 alter table public.reactions enable row level security;
+alter table public.chat_logs enable row level security;
 
 -- families：成员可读，owner 可改
 drop policy if exists "families_select_member" on public.families;
@@ -264,6 +275,17 @@ create policy "reactions_delete_self" on public.reactions
 for delete to authenticated
 using (user_id = auth.uid());
 
+-- chat_logs：只能写自己的，只能读自己的（管理员可在 SQL Editor 看全部）
+drop policy if exists "chat_logs_insert_self" on public.chat_logs;
+create policy "chat_logs_insert_self" on public.chat_logs
+for insert to authenticated
+with check (user_id = auth.uid());
+
+drop policy if exists "chat_logs_select_self" on public.chat_logs;
+create policy "chat_logs_select_self" on public.chat_logs
+for select to authenticated
+using (user_id = auth.uid());
+
 -- ---------- 8. 授权 ----------
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on all tables in schema public to authenticated;
@@ -298,3 +320,5 @@ create index if not exists idx_entries_family_date on public.entries (family_id,
 create index if not exists idx_comments_entry on public.comments (entry_id, created_at);
 create index if not exists idx_reactions_entry on public.reactions (entry_id);
 create index if not exists idx_members_user on public.family_members (user_id);
+create index if not exists idx_chat_logs_created on public.chat_logs (created_at desc);
+create index if not exists idx_chat_logs_user on public.chat_logs (user_id, created_at desc);

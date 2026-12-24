@@ -43,11 +43,25 @@
   }
 
   // getSession 会在 token 过期时用 refresh token 自动续期
-  async function getToken() {
+  async function getSession() {
     const client = await getClient();
     if (!client) return null;
     const { data } = await client.auth.getSession();
-    return data && data.session ? data.session.access_token : null;
+    return data && data.session ? data.session : null;
+  }
+
+  // 记录问答，失败不影响对话本身
+  async function logChat(session, question, answer) {
+    try {
+      const client = await getClient();
+      if (!client || !session.user) return;
+      await client.from('chat_logs').insert({
+        user_id: session.user.id,
+        page: PAGE_NAME,
+        question: question.slice(0, 1000),
+        answer: answer.slice(0, 4000),
+      });
+    } catch (e) { /* 忽略记录失败 */ }
   }
 
   /* ---------- DOM ---------- */
@@ -62,7 +76,7 @@
   panel.innerHTML = [
     '<div class="ask-head"><b>新芽助手</b><button type="button" class="ask-close" aria-label="关闭">×</button></div>',
     '<div class="ask-body" id="askBody"></div>',
-    '<p class="ask-tip">回答依据站内孕期与育儿内容整理，不能替代医生诊断。出现出血、持续腹痛、破水或胎动明显减少，请立即就医。</p>',
+    '<p class="ask-tip">提问与回答会保存在你的账号下，仅你本人和管理员可见。回答依据站内内容整理，不能替代医生诊断；出现出血、持续腹痛、破水或胎动明显减少，请立即就医。</p>',
     '<div class="ask-foot"><input type="text" id="askInput" maxlength="300" placeholder="想问点什么…" /><button type="button" class="ask-send" id="askSend">发送</button></div>',
   ].join('');
 
@@ -107,8 +121,8 @@
     const text = input.value.trim();
     if (!text) { input.focus(); return; }
 
-    const token = await getToken();
-    if (!token) { greet(); loginPrompt(); return; }
+    const session = await getSession();
+    if (!session) { greet(); loginPrompt(); return; }
 
     input.value = '';
     addMsg('user', text);
@@ -126,7 +140,7 @@
         headers: {
           'Content-Type': 'application/json',
           apikey: CFG.SUPABASE_ANON_KEY,
-          Authorization: 'Bearer ' + token,
+          Authorization: 'Bearer ' + session.access_token,
         },
         body: JSON.stringify({ messages: messages.slice(-10), page: PAGE_NAME }),
       });
@@ -177,6 +191,7 @@
         addError('这次没有拿到回答，请再问一次。');
       } else {
         messages.push({ role: 'assistant', content: acc });
+        logChat(session, text, acc);
       }
     } catch (err) {
       bubble.remove();
