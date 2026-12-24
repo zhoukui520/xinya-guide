@@ -644,6 +644,8 @@
       return;
     }
     sb = lib.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    // 供 AI 问答浮窗复用同一个客户端，避免重复实例
+    window.__pregSupabase = sb;
 
     const { data } = await sb.auth.getSession();
     boot(data.session);

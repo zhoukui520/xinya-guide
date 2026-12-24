@@ -4,8 +4,6 @@
   const CFG = window.PREG_CONFIG || {};
   if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) return;
 
-  const PROJECT_REF = (CFG.SUPABASE_URL.match(/^https:\/\/([^.]+)\./) || [])[1] || '';
-  const TOKEN_KEY = 'sb-' + PROJECT_REF + '-auth-token';
   const ENDPOINT = CFG.SUPABASE_URL + '/functions/v1/ai-chat';
 
   const PAGE_NAME = location.pathname.indexOf('diary') >= 0 ? '每日记录'
@@ -14,17 +12,42 @@
 
   const messages = [];
   let busy = false;
+  let chatClient = null;
 
-  function readSession() {
-    let raw = null;
-    try { raw = localStorage.getItem(TOKEN_KEY); } catch (e) { return null; }
-    if (!raw) return null;
-    try {
-      const s = JSON.parse(raw);
-      if (!s || !s.access_token) return null;
-      if (s.expires_at && s.expires_at * 1000 < Date.now() + 30000) return null;
-      return s;
-    } catch (e) { return null; }
+  /* ---------- 登录态 ---------- */
+  function loadLib() {
+    return new Promise((resolve) => {
+      if (window.supabase) return resolve(window.supabase);
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      s.onload = () => resolve(window.supabase || null);
+      s.onerror = () => {
+        const f = document.createElement('script');
+        f.src = 'https://unpkg.com/@supabase/supabase-js@2';
+        f.onload = () => resolve(window.supabase || null);
+        f.onerror = () => resolve(null);
+        document.head.appendChild(f);
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function getClient() {
+    // 每日记录页已经有客户端，直接复用，避免重复实例
+    if (window.__pregSupabase) return window.__pregSupabase;
+    if (chatClient) return chatClient;
+    const lib = await loadLib();
+    if (!lib) return null;
+    chatClient = lib.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    return chatClient;
+  }
+
+  // getSession 会在 token 过期时用 refresh token 自动续期
+  async function getToken() {
+    const client = await getClient();
+    if (!client) return null;
+    const { data } = await client.auth.getSession();
+    return data && data.session ? data.session.access_token : null;
   }
 
   /* ---------- DOM ---------- */
@@ -84,8 +107,8 @@
     const text = input.value.trim();
     if (!text) { input.focus(); return; }
 
-    const session = readSession();
-    if (!session) { greet(); loginPrompt(); return; }
+    const token = await getToken();
+    if (!token) { greet(); loginPrompt(); return; }
 
     input.value = '';
     addMsg('user', text);
@@ -103,12 +126,13 @@
         headers: {
           'Content-Type': 'application/json',
           apikey: CFG.SUPABASE_ANON_KEY,
-          Authorization: 'Bearer ' + session.access_token,
+          Authorization: 'Bearer ' + token,
         },
         body: JSON.stringify({ messages: messages.slice(-10), page: PAGE_NAME }),
       });
 
       if (!res.ok) {
+        if (res.status === 401) throw new Error('登录状态已失效，请到「每日记录」页刷新一次再回来。');
         if (res.status === 404) throw new Error('问答服务还没部署，请先部署 ai-chat 云函数。');
         let msg = '请求失败，请稍后再试';
         try {
